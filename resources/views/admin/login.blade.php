@@ -179,9 +179,9 @@
                 </div>
                 <div class="mb-5">
                     @if (Auth::user())
-                    <a href="{{ Auth::user()->id_level == 1 ? url('dashboard-admin') : Auth::user()->id_level == 2 ? url('dashboard-operator') : url('dashboard-pimpinan') }}" class="btn btn-warning">Dasboard</a>
+                    <a href="{{ Auth::user()->id_level === 1 ? url('dashboard-admin') : (Auth::user()->id_level === 2 ? url('dashboard-operator') : '') }}" class="btn btn-warning">Dashboard</a>
                     @else
-                  <button class="btn btn-primary d-grid w-100" type="submit">login</button>
+                    <button class="btn btn-primary d-grid w-100" type="submit">login</button>
                     @endif
                 </div>
               </form>
